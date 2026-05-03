@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #282c34;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+        .clock {
+            font-size: 48px;
+            margin: 20px;
+        }
+        .time-zone {
+            font-size: 24px;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="clock" id="clock"></div>
+    <div class="time-zone" id="utc"></div>
+    <div class="time-zone" id="est"></div>
+    <div class="time-zone" id="pst"></div>
+    <div class="time-zone" id="ist"></div>
+    <div class="time-zone" id="jst"></div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('clock').innerText = now.toLocaleTimeString();
+            document.getElementById('utc').innerText = 'UTC: ' + now.toISOString().substr(11, 8);
+            document.getElementById('est').innerText = 'EST: ' + new Date(now.toLocaleString('en-US', { timeZone: 'America/New_York' })).toLocaleTimeString();
+            document.getElementById('pst').innerText = 'PST: ' + new Date(now.toLocaleString('en-US', { timeZone: 'America/Los_Angeles' })).toLocaleTimeString();
+            document.getElementById('ist').innerText = 'IST: ' + new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' })).toLocaleTimeString();
+            document.getElementById('jst').innerText = 'JST: ' + new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Tokyo' })).toLocaleTimeString();
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>
